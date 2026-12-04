@@ -5,7 +5,10 @@
 # before each account, so a very young app is a useful tell in the admin UI.
 module Admin::SignUpAppHelper
   SIGN_UP_APP_AGE_LIMIT = 30.days
-  SIGN_UP_APP_FRESH = 10.minutes
+  # Bots register the app, fetch a token and create the account within a
+  # second or two. Real sign-ups through an official app also register the app
+  # just before, but take a minute or more to fill in the form.
+  SIGN_UP_APP_FRESH = 30.seconds
 
   # Seconds between the app's registration and the user's sign-up, or nil when
   # the user didn't sign up through an app, or the app was 30 days or older.

@@ -45,9 +45,10 @@ RSpec.describe Admin::SignUpAppHelper do
   end
 
   describe '#sign_up_app_fresh?' do
-    it 'flags apps registered less than ten minutes before the sign-up' do
-      expect(helper.sign_up_app_fresh?(9.minutes)).to be true
-      expect(helper.sign_up_app_fresh?(10.minutes)).to be false
+    it 'flags apps registered less than thirty seconds before the sign-up' do
+      expect(helper.sign_up_app_fresh?(29)).to be true
+      expect(helper.sign_up_app_fresh?(30)).to be false
+      expect(helper.sign_up_app_fresh?(87)).to be false
     end
   end
 end
