@@ -76,6 +76,9 @@
       - if app.website.present?
         %br
         %small= app.website
+      - if (app_age = sign_up_app_age(account.user))
+        %br
+        %small{ class: sign_up_app_fresh?(app_age) && 'ellipsized-app__age--fresh' }= t('admin.accounts.sign_up_app_registered_before', age: sign_up_app_age_long(app_age))
   - else
     %td= t('admin.dashboard.website')
   %td

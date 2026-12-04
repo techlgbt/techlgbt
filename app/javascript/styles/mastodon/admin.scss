@@ -1078,6 +1078,12 @@ a.name-tag,
   }
 }
 
+// Apps registered shortly before the sign-up (see Admin::SignUpAppHelper).
+.ellipsized-app__age--fresh {
+  color: var(--color-text-warning);
+  font-weight: 600;
+}
+
 .admin-account-bio {
   display: flex;
   flex-wrap: wrap;

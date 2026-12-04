@@ -2,8 +2,15 @@
 en:
   admin:
     accounts:
+      sign_up_app_age:
+        days: "%{count}d"
+        hours: "%{count}h"
+        minutes: "%{count}m"
+        seconds: "%{count}s"
+      sign_up_app_registered_before: App registered %{age} before this account
       signed_up_with: Signed up with
       signed_up_with_app: Signed up with %{name}
+      signed_up_with_app_age: Signed up with %{name}, %{age} after the app was registered
     custom_emojis:
       batch_copy_error: 'An error occurred when copying some of the selected emoji: %{message}'
       batch_error: 'An error occurred: %{message}'

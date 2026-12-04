@@ -32,8 +32,12 @@
               %br/
               %samp.ellipsized-ip= relevant_account_ip(account, params[:ip])
               - if (app = account.user&.created_by_application)
+                - app_age = sign_up_app_age(account.user)
                 %br/
-                %span.ellipsized-app{ title: t('admin.accounts.signed_up_with_app', name: app.name) }
+                %span.ellipsized-app{ title: app_age ? t('admin.accounts.signed_up_with_app_age', name: app.name, age: sign_up_app_age_long(app_age)) : t('admin.accounts.signed_up_with_app', name: app.name) }
+                  - if app_age
+                    %span.ellipsized-app__age{ class: sign_up_app_fresh?(app_age) && 'ellipsized-app__age--fresh' }= sign_up_app_age_short(app_age)
+                    ·
                   - if app.website.present? && app.website.match?(%r{\Ahttps?://}i)
                     = link_to app.name, app.website, target: '_blank', rel: 'noopener noreferrer nofollow'
                   - else
