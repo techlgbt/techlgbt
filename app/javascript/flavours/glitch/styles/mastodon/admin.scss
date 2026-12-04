@@ -1060,6 +1060,23 @@ a.name-tag,
   vertical-align: middle;
 }
 
+// Sign-up app in the admin account list, under the email domain and IP.
+.ellipsized-app {
+  display: inline-block;
+  max-width: 120px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  vertical-align: middle;
+
+  .icon {
+    width: 1em;
+    height: 1em;
+    vertical-align: -0.125em;
+    margin-inline-end: 2px;
+  }
+}
+
 .admin-account-bio {
   display: flex;
   flex-wrap: wrap;

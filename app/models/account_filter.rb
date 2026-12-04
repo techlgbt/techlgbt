@@ -23,7 +23,7 @@ class AccountFilter
   end
 
   def results
-    scope = Account.includes(:account_stat, user: [:ips, :invite_request]).without_instance_actor
+    scope = Account.includes(:account_stat, user: [:ips, :invite_request, :created_by_application]).without_instance_actor
 
     relevant_params.each do |key, value|
       next if IGNORED_PARAMS.include?(key.to_s)
