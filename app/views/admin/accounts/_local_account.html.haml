@@ -68,6 +68,17 @@
   %td
     %time.formatted{ datetime: account.created_at.iso8601, title: l(account.created_at) }= l account.created_at
   %td
+%tr
+  %th= t('admin.accounts.signed_up_with')
+  - if (app = account.user.created_by_application)
+    %td
+      = app.name
+      - if app.website.present?
+        %br
+        %small= app.website
+  - else
+    %td= t('admin.dashboard.website')
+  %td
   = render partial: 'admin/accounts/user_ip', collection: account.user.ips.by_latest_used
 %tr
   %th= t('admin.accounts.most_recent_activity')

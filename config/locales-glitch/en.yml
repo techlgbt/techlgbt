@@ -1,6 +1,8 @@
 ---
 en:
   admin:
+    accounts:
+      signed_up_with: Signed up with
     custom_emojis:
       batch_copy_error: 'An error occurred when copying some of the selected emoji: %{message}'
       batch_error: 'An error occurred: %{message}'
